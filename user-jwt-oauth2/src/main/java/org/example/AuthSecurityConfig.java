@@ -1,6 +1,6 @@
 package org.example;
 
-import org.example.config.UserRequestAuthManager;
+import org.example.config.WebAuthorizationManager;
 import org.example.handler.CustomHttpBasicAuthEntryPoint;
 import org.example.handler.CustomTokenAccessDeniedHandler;
 import org.example.handler.CustomTokenAuthEntryPoint;
@@ -27,7 +27,7 @@ public class AuthSecurityConfig {
     private String baseUrl;
 
     @Autowired
-    private UserRequestAuthManager requestAuthManager;
+    private WebAuthorizationManager requestAuthManager;
 
     @Autowired
     private CustomHttpBasicAuthEntryPoint customBasicAuthEntryPoint;

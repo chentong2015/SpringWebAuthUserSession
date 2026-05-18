@@ -1,7 +1,7 @@
 package jwt;
 
 import io.jsonwebtoken.Jwts;
-import key.SignedKey;
+import jwt.secret_key.MySecretKey;
 
 import java.util.Date;
 
@@ -21,7 +21,7 @@ public class JwtTokenProvider {
                .issuer(ISSUER_NAME) // Payload 由谁签发
                .issuedAt(TimeHelper.generateCurrentDate()) // Payload 签发时间
                .expiration(TimeHelper.generateExpirationDate()) // Payload 过期时间
-               .signWith(SignedKey.getSigningKey()) // Signature 使用key签名
+               .signWith(MySecretKey.getSigningKey()) // Signature 使用key签名
                .compact();
     }
 
@@ -35,7 +35,7 @@ public class JwtTokenProvider {
     // Sets the signature verification SecretKey used to verify all encountered JWS signatures.
     public static String getUsernameFromJwtToken(String jwtToken) {
         return Jwts.parser()
-                .verifyWith(SignedKey.getSigningKey())
+                .verifyWith(MySecretKey.getSigningKey())
                 .build()
                 .parseSignedClaims(jwtToken)
                 .getPayload()  // TODO. 替换废弃的getBody()方法
@@ -51,7 +51,7 @@ public class JwtTokenProvider {
 
     private static Date getExpirationFromJwtToken(String jwtToken) {
         return Jwts.parser()
-               .verifyWith(SignedKey.getSigningKey())
+               .verifyWith(MySecretKey.getSigningKey())
                .build()
                .parseSignedClaims(jwtToken)
                .getPayload()

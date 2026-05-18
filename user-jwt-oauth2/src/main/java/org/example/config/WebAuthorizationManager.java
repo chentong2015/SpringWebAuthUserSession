@@ -13,13 +13,12 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.function.Supplier;
 
-// TODO. 在Auth成功后为URL添加特定权限控制
+// TODO. 验证登录成功后JWT中Authentication.authorities特定权限控制
+// - 从Authentication中获取Jwt object, 用于验证名称
+// - 从Authentication中直接获取GrantedAuthority, 用于验证角色
 @Component
-public class UserRequestAuthManager implements AuthorizationManager<RequestAuthorizationContext> {
+public class WebAuthorizationManager implements AuthorizationManager<RequestAuthorizationContext> {
 
-    // TODO. 从请求传递的JWT解析到Authentication.authorities属性值
-    // - 从Authentication中获取Jwt object, 用于验证名称
-    // - 从Authentication中直接获取GrantedAuthority, 用于验证角色
     @Override
     public AuthorizationDecision check(Supplier<Authentication> authenticationSupplier, RequestAuthorizationContext context) {
         Authentication authentication = authenticationSupplier.get();

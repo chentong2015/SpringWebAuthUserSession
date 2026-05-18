@@ -34,6 +34,7 @@
             <artifactId>spring-boot-starter-security</artifactId>
             <version>3.3.5</version>
         </dependency>
+
         <!-- 依赖spring-security-oauth2-core和spring-security-oauth2-jose -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

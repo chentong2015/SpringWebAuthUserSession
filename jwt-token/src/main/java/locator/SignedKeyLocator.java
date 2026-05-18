@@ -1,4 +1,4 @@
-package key;
+package locator;
 
 import io.jsonwebtoken.Header;
 import io.jsonwebtoken.JwsHeader;
@@ -13,17 +13,14 @@ import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.util.Base64;
 
-// TODO. 定位Secret Key从何而来 ?
-//  通过请求的Header(JwsHeader, JweHeader)头部信息获取Key
 public class SignedKeyLocator implements Locator<Key> {
 
+    // 通过请求的Header(JwsHeader, JweHeader)头部信息获取Key
     @Override
     public Key locate(Header header) {
-        return resolveSigningKey((JwsHeader) header);
-    }
-
-    private Key resolveSigningKey(JwsHeader jwsHeader) {
+        JwsHeader jwsHeader = (JwsHeader) header;
         String keyId = jwsHeader.getKeyId();
+
         String x5t = jwsHeader.get("x5t").toString();
         Certificate certificate= getSigningCertificate(x5t);
         return certificate.getPublicKey();
@@ -37,7 +34,7 @@ public class SignedKeyLocator implements Locator<Key> {
         InputStream inputStream = new ByteArrayInputStream(x509bytes);
         try {
             CertificateFactory factory = CertificateFactory.getInstance("X.509");
-            return  (X509Certificate) factory.generateCertificate(inputStream);
+            return (X509Certificate) factory.generateCertificate(inputStream);
         } catch (CertificateException e) {
             return null;
         }

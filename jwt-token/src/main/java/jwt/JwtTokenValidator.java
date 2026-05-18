@@ -2,8 +2,8 @@ package jwt;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.SignatureException;
-import key.SignedKey;
-import key.SignedKeyLocator;
+import jwt.secret_key.MySecretKey;
+import locator.SignedKeyLocator;
 
 public class JwtTokenValidator {
 
@@ -11,7 +11,7 @@ public class JwtTokenValidator {
     public boolean validateJwtToken(String authToken) {
         try {
             Jwts.parser()
-              .verifyWith(SignedKey.getSigningKey())
+              .verifyWith(MySecretKey.getSigningKey())
               .requireIssuer("TOKEN Provider")
               .build()
               .parseSignedClaims(authToken);

@@ -30,11 +30,13 @@ public class LoginController {
         this.inMemoryUserDetails = inMemoryCacheService;
     }
 
-    // TODO. Login用户验证流程: 只有authentication成功，请求才被发送到该Endpoint
-    // 1. BasicAuthenticationFilter processing any request that has an HTTP request header of Authorization
+    // TODO. 用户登录流程: 只有authentication成功, Authentication参数正确并自动进入授权判断
+    // 1. BasicAuthenticationFilter
+    //    processing any request that has an HTTP request header of Authorization
     //    with an authentication scheme of Basic and a Base64-encoded username:password token.
     // 2. Valid the user details
-    // 3. BasicAuthenticationFilter prepare the Authentication object for this login method.
+    // 3. BasicAuthenticationFilter
+    //    prepare the Authentication object for this login method.
     @PostMapping("/login")
     public Response login(Authentication authentication) {
         System.out.println("Authenticated user: " + authentication.getName());

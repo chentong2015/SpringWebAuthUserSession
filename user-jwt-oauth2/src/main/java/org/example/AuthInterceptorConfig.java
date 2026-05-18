@@ -1,17 +1,17 @@
-package org.example.config;
+package org.example;
 
-import org.example.interceptor.JwtInterceptor;
+import org.example.config.WebPreHandleInterceptor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 // 为请求添加自定义的拦截器
 @Configuration
-public class WebInterceptorConfig implements WebMvcConfigurer {
+public class AuthInterceptorConfig implements WebMvcConfigurer {
 
-    private final JwtInterceptor jwtInterceptor;
+    private final WebPreHandleInterceptor jwtInterceptor;
 
-    public WebInterceptorConfig(JwtInterceptor jwtInterceptor) {
+    public AuthInterceptorConfig(WebPreHandleInterceptor jwtInterceptor) {
         this.jwtInterceptor = jwtInterceptor;
     }
 
