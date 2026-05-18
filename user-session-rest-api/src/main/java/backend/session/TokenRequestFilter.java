@@ -48,7 +48,7 @@ public class TokenRequestFilter extends OncePerRequestFilter {
             authentication = new InvalidAuthenticationToken();
         }
 
-        // TODO. 将授权后的实例对象存储到SecurityContextHolder中，用于在系统中获取
+        // TODO. 授权后实例对象存储到SecurityContextHolder中, 在应用层面直接获取
         SecurityContextHolder.getContext().setAuthentication(authentication);
         chain.doFilter(request, response);
     }

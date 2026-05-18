@@ -28,15 +28,16 @@ public class AuthSecurityConfig {
     @Autowired
     private AuthEntryPointHandler authEntryPointHandler;
 
+    // Client must send its credentials every time when tries to access a protected resource
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.cors(AbstractHttpConfigurer::disable)
              .csrf(AbstractHttpConfigurer::disable)
 
-             // Client must send its credentials every time when tries to access a protected resource
+             // Controls the maximum number of sessions for a user.
+             // The default is to allow any number of sessions.
              .sessionManagement(session -> {
                  session.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-                 // Controls the maximum number of sessions for a user. The default is to allow any number of sessions.
                  session.maximumSessions(1);
              })
 
