@@ -4,9 +4,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class UserSessionRememberApplication {
+public class UserSessionRememberApp {
 
     public static void main(String[] args) {
-        SpringApplication.run(UserSessionRememberApplication.class, args);
+        SpringApplication.run(UserSessionRememberApp.class, args);
     }
 }

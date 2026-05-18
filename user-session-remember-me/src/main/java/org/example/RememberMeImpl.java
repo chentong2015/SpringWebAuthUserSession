@@ -1,4 +1,4 @@
-package org.example.config;
+package org.example;
 
 import org.example.service.DBUserDetailsService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,12 +11,12 @@ import org.springframework.security.web.authentication.rememberme.RememberMeAuth
 import org.springframework.security.web.authentication.rememberme.TokenBasedRememberMeServices;
 import org.springframework.security.web.authentication.rememberme.TokenBasedRememberMeServices.RememberMeTokenAlgorithm;
 
-// TODO. 关于Remember-Me服务的底层实现
+// TODO. Remember-Me服务的底层实现
 // 1. Filter过滤拦截请求
 // 2. TokenBasedRememberMeServices autoLogin认证登录
 // 3. RememberMeAuthenticationToken 返回认证后的对象
 // https://docs.spring.io/spring-security/reference/servlet/authentication/rememberme.html
-public class RememberMeConfig {
+public class RememberMeImpl {
 
     @Autowired
     private AuthenticationManager authenticationManager;
@@ -31,21 +31,20 @@ public class RememberMeConfig {
     @Bean
     RememberMeServices rememberMeServices(UserDetailsService userDetailsService) {
         RememberMeTokenAlgorithm encodingAlgorithm = RememberMeTokenAlgorithm.SHA256;
-        TokenBasedRememberMeServices rememberMe = new TokenBasedRememberMeServices("myKey",
-                userDetailsService, encodingAlgorithm);
+        TokenBasedRememberMeServices rememberMe = new TokenBasedRememberMeServices("myKey", userDetailsService, encodingAlgorithm);
         rememberMe.setMatchingAlgorithm(RememberMeTokenAlgorithm.MD5);
         return rememberMe;
     }
 
     // TODO. 请求被RememberMeAuthenticationFilter拦截
-    //  自动调用rememberMeServices接口的autoLogin()方法，验证请求中的Cookies信息
+    // 自动调用rememberMeServices接口的autoLogin()方法，验证请求中的Cookies信息
     @Bean
     RememberMeAuthenticationFilter rememberMeFilter() {
         return new RememberMeAuthenticationFilter(authenticationManager, rememberMeServices());
     }
 
     // TODO. RememberMeServices需要从UserDetailsService中获取用户信息
-    //  验证成功后返回RememberMeAuthenticationToken对象
+    // 验证成功后返回RememberMeAuthenticationToken对象
     @Bean
     TokenBasedRememberMeServices rememberMeServices() {
         return new TokenBasedRememberMeServices("springRocks", dbUserDetailsService);

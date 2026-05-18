@@ -36,6 +36,10 @@ public class AuthSecurityConfig {
     @Autowired
     private DBUserDetailsService dbUserDetailsService;
 
+    // TODO. Remember-Me效果: 在Session有效期内发送请求，Token会自动刷新过期时间，保证持续访问
+    // 1. 设置获取UserDetails的服务
+    // 2. 设置Token持久化的Repository
+    // 3. 设置Cookie/Token有效时间, 超时后需要重新登录
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.cors(AbstractHttpConfigurer::disable)
@@ -46,11 +50,6 @@ public class AuthSecurityConfig {
                         authorizeHttpRequests.anyRequest().authenticated()
                 )
                 .formLogin(Customizer.withDefaults())
-
-                // TODO. 有效期内发送请求，Token会自动刷新新值和过期时间，保证持续访问
-                // 1. 设置获取UserDetails的服务
-                // 2. 设置Token持久化的Repository
-                // 3. 设置Cookie/Token有效时间, 超时后需要重新登录
                 .rememberMe(rememberMeConfigurer -> {
                     rememberMeConfigurer.userDetailsService(dbUserDetailsService);
                     rememberMeConfigurer.tokenRepository(persistentTokenRepository);
@@ -69,7 +68,7 @@ public class AuthSecurityConfig {
         return tokenRepository;
     }
 
-    // TODO. SQLite DataSource: 使用本地嵌入式数据库来持久化UserDetails用户信息
+    // TODO. 使用本地嵌入式数据库来持久化UserDetails用户信息
     @Bean
     public DataSource dataSource() throws IOException {
         String dbFilePath = "user-session-remember-me/database/remember.db";
