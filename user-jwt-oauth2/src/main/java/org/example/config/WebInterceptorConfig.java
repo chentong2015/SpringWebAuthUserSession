@@ -1,5 +1,6 @@
-package org.example.interceptor;
+package org.example.config;
 
+import org.example.interceptor.JwtInterceptor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;

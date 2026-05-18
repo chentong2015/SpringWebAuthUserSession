@@ -1,9 +1,9 @@
-package org.example.config;
+package org.example;
 
-import org.example.config.auth.UserRequestAuthManager;
-import org.example.config.handler.CustomHttpBasicAuthEntryPoint;
-import org.example.config.handler.CustomTokenAccessDeniedHandler;
-import org.example.config.handler.CustomTokenAuthEntryPoint;
+import org.example.config.UserRequestAuthManager;
+import org.example.handler.CustomHttpBasicAuthEntryPoint;
+import org.example.handler.CustomTokenAccessDeniedHandler;
+import org.example.handler.CustomTokenAuthEntryPoint;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest;
@@ -42,7 +42,8 @@ public class AuthSecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.cors(AbstractHttpConfigurer::disable)
                 .csrf(AbstractHttpConfigurer::disable)
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
                 // TODO. 定义Request请求的HttpMethod类型
                 .authorizeHttpRequests(authorizeHttpRequests -> authorizeHttpRequests
@@ -65,6 +66,7 @@ public class AuthSecurityConfig {
                         .requestMatchers(AntPathRequestMatcher.antMatcher("/console")).permitAll()
                         .anyRequest().authenticated()
                 )
+
                 // 使用httpBasic表单提交方式Login用户
                 .httpBasic(httpBasic -> httpBasic.authenticationEntryPoint(this.customBasicAuthEntryPoint))
 

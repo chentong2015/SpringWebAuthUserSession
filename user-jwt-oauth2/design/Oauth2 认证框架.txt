@@ -1,0 +1,1 @@
+OAuth2直接提供JWT的API, 方便实现基于Token认证的操作和判断

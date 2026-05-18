@@ -11,7 +11,7 @@
 
     <modules>
         <module>jwt-token</module>
-        <module>user-oauth-jwt</module>
+        <module>user-jwt-oauth2</module>
         <module>user-session-rest-api</module>
         <module>user-session-remember-me</module>
     </modules>

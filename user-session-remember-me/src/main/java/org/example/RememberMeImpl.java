@@ -5,17 +5,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.RememberMeAuthenticationProvider;
+import org.springframework.security.authentication.RememberMeAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.authentication.RememberMeServices;
 import org.springframework.security.web.authentication.rememberme.RememberMeAuthenticationFilter;
 import org.springframework.security.web.authentication.rememberme.TokenBasedRememberMeServices;
 import org.springframework.security.web.authentication.rememberme.TokenBasedRememberMeServices.RememberMeTokenAlgorithm;
 
-// TODO. Remember-Me服务的底层实现
-// 1. Filter过滤拦截请求
-// 2. TokenBasedRememberMeServices autoLogin认证登录
-// 3. RememberMeAuthenticationToken 返回认证后的对象
-// https://docs.spring.io/spring-security/reference/servlet/authentication/rememberme.html
 public class RememberMeImpl {
 
     @Autowired

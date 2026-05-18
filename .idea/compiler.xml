@@ -7,9 +7,9 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="user-session-remember-me" />
+        <module name="user-jwt-oauth2" />
         <module name="user-session-rest-api" />
         <module name="jwt-token" />
-        <module name="user-oauth-jwt" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>

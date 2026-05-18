@@ -19,7 +19,7 @@ public class JwtInterceptor implements HandlerInterceptor {
         this.cacheService = cacheService;
     }
 
-    // TODO. 验证请求的Username和提供的Token是否在缓存中生成过
+    // TODO. 验证请求的Username和Token是否在缓存中生成过
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         String header = request.getHeader("Authorization");

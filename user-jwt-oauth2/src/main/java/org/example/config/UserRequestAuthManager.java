@@ -1,4 +1,4 @@
-package org.example.config.auth;
+package org.example.config;
 
 import org.example.util.UrlPathParser;
 import org.springframework.security.authorization.AuthorizationDecision;
@@ -32,6 +32,7 @@ public class UserRequestAuthManager implements AuthorizationManager<RequestAutho
 
         // 用户必须满足特定Role角色, 否则403 Forbidden
         Collection<? extends GrantedAuthority> grantedAuthorities = authentication.getAuthorities();
+
         // 解析用户的多个Role角色
         String[] authorities = jwtObject.getClaim("authorities").toString().split(" ");
         boolean hasAdminRole = Arrays.asList(authorities).contains("ROLE_ADMIN");
