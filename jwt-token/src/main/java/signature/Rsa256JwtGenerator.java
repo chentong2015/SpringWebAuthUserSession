@@ -15,7 +15,7 @@ public class Rsa256JwtGenerator {
     private final KeyStore keyStore;
     private JwtProperties jwtProperties;
 
-    // 加载特定的KeyStore文件数据
+    // TODO. 从安全路径加载特定的KeyStore密钥
     public Rsa256JwtGenerator() throws KeyStoreException {
         // DefaultResourceLoader loader = new DefaultResourceLoader();
         // Resource storeFile = loader.getResource(jwtProperties.getKeyStoreLocation());

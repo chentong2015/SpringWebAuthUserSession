@@ -32,6 +32,7 @@ public class SignedKeyLocator implements Locator<Key> {
         String x509Base64 = "TCCAeWgAwIBAgIIOdwuMdHVGk";
         byte[] x509bytes = Base64.getDecoder().decode(x509Base64);
         InputStream inputStream = new ByteArrayInputStream(x509bytes);
+
         try {
             CertificateFactory factory = CertificateFactory.getInstance("X.509");
             return (X509Certificate) factory.generateCertificate(inputStream);
