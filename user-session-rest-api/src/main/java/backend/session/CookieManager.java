@@ -20,7 +20,7 @@ public class CookieManager {
                 // Check for Tomcat Session
                 if (cookie.getName().equals("JSESSIONID")) {
                     cookie.setMaxAge(100); // 100s
-                    cookie.setHttpOnly(false);
+                    cookie.setHttpOnly(true);
                     cookie.setSecure(true);
                 }
             }
