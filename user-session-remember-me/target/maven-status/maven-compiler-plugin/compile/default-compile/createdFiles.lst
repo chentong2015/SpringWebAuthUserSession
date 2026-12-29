@@ -1,0 +1,6 @@
+org\example\config\AuthSecurityConfig.class
+org\example\UserSessionRememberApp.class
+org\example\controller\IndexController.class
+org\example\config\AuthUserConfig.class
+org\example\RememberMeImpl.class
+org\example\service\DBUserDetailsService.class

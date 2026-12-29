@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+   <body>
+      <h1>Register Web Page</h1>
+      <div>
+         <!-- 业务逻辑必须验证邮件，使用验证码才能注册成功
+         Email: <input name="email" id="email" type="text"/> <br><br>
+         <button id="GetCode">Get Code</button><br><br><br><br>
+         Code: <input name="code" id="code" type="text"/> <br><br> -->
+
+         Username: <input name="username" id="username" type="text"/> * <br><br>
+         Password: <input name="password" id="password" type="password"/> * <br><br>
+         First Name: <input name="firstname" id="firstname" type="text"/> <br><br>
+         Last Name: <input name="lastname" id="lastname" type="text"/> <br><br>
+      </div>
+      <button id="RegisterUser">Register Account</button><br><br> <br><br>
+      <button type="button" onclick="window.location.href='login.html'">Back To Login</button>
+
+      <script src="js/functions.js"></script>
+      <script>
+          var registerButton = document.getElementById("RegisterUser");
+          registerButton.addEventListener("click", handleRegistration);
+      </script>
+   </body>
+</html>
